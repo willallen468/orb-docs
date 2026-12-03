@@ -1,0 +1,31 @@
+Orb Terms of Service and Community Guidelines
+
+## Using Orb
+
+William Allen operates Orb. You must be at least 13 to use an Orb account. Give accurate eligibility information, protect access to your account and respect the audience selected for each contribution. If the law where you live requires a parent or guardian to agree before you can submit content, obtain that permission first.
+
+Apple’s standard app license applies to the copy of the iOS app you download. These terms govern content you submit and your conduct on Orb. Apple’s TestFlight terms also apply when you use its beta service. [Apple’s app license](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) · [TestFlight terms](https://www.apple.com/legal/internet-services/itunes/testflight/)
+
+## Your content and the permission Orb needs
+
+You keep ownership of content you submit. Submit only material you created or have permission or another lawful basis to share, including any necessary rights in images, recordings, music, likenesses and contributions from other people. Do not impersonate others or share private information without an appropriate basis.
+
+To provide Orb, you give William Allen a non-exclusive, royalty-free permission to host, store, copy, format, transmit and display your submitted content to the audience allowed by the feature you use, and to process it for moderation, safety and support. This permission extends to service providers acting for Orb only for those purposes. It does not transfer ownership or authorize unrelated advertising use of your content. Processing may occur where Orb's service providers operate. The permission lasts while the content is provided through Orb and for copies retained as described in the approved Privacy Notice, including necessary safety or legal records. It does not grant rights in someone else's content you do not have.
+
+You can keep using your own material and give others permission to use it. Orb pays no fee for the permission above. You may see others’ content in Orb. Viewing it does not give you permission to reuse it elsewhere. [Orb Privacy Notice](https://willallen468.github.io/orb-docs/privacy.html)
+
+## Sharing and conduct
+
+Check the audience before sharing. Public posts and profiles can be visible to others. A private account setting controls follow approval. A place you enter as “Recorded here” can appear with your contribution. People you speak to in a Live room can hear you. People who receive a message may keep a copy. Messages are not end-to-end encrypted.
+
+Do not share sexual exploitation material, non-consensual intimate imagery, pornography, graphic abuse, threats, encouragement of violence, targeted harassment, hate, scams, malicious software or material that infringes other people’s rights. Do not misuse reports, evade safety restrictions, impersonate someone or interfere with another person’s account.
+
+## Reporting and account restrictions
+
+Use Report or Block where offered. For a safety concern, copyright complaint or moderation appeal, email **will@getonorb.com**. Identify the content or decision, explain the concern and, for a rights complaint, identify the work and your relationship to its owner. Keep passwords, sign-in codes, authentication links and copies of illegal material out of the message. Send the reference to the item when possible.
+
+William reviews reports and appeals. Orb may withhold or remove content or restrict an account to protect people, respond to rights complaints, enforce these terms or comply with law. Contact support if you think a decision was wrong. For an immediate threat to safety, contact local emergency services. [Orb Support](https://willallen468.github.io/orb-docs/support.html)
+
+## Ending an account and changes to these terms
+
+You can start account deletion in Orb’s Settings. The Privacy Notice explains the recovery period, deletion process and retention of certain records. If the permission Orb needs for new submissions changes materially, Orb will ask you to agree to the new version before submitting more content. You can decline and still access account deletion, recovery, privacy information and support. Rights that the law gives you continue to apply. [Orb Privacy Notice](https://willallen468.github.io/orb-docs/privacy.html)
