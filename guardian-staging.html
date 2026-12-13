@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kkjgfzfximtpkabldxio.supabase.co; script-src 'sha256-oNl8AXJ5+vUJDz9KXcdt+iDWZkND8+ELjFg8nSXS2Ow='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kkjgfzfximtpkabldxio.supabase.co; script-src 'sha256-7LVtnxDVzRMQuuSF5DiI58BO2EG/LAI1PuSyE/5zTJM='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Orb · Guardian review · Staging</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f6f6ff;background:radial-gradient(ellipse at top,#19223e,transparent 68%),#070914;min-height:100vh;font:16px/1.5 system-ui,sans-serif}
@@ -22,17 +22,18 @@ h1{font-size:clamp(26px,5vw,32px);line-height:1.16;letter-spacing:-1px;margin:0 
 <p id="message">Please open the private link in your Orb invitation. This test page cannot create a live account.</p>
 <section id="review" hidden>
 <p>Orb lets people share information, reply to posts, message others and join live conversations. Teen accounts start private. Additional restrictions apply.</p>
-<p class="hint">Use synthetic details only. Approval stays pending until separate verification succeeds.</p>
+<p class="hint">Use only a fictional birthday. No legal agreement is made. Approval stays pending until separate verification succeeds.</p>
 <hr>
 <label for="birth">Your date of birth</label>
 <input id="birth" type="date" autocomplete="off" required>
 <p class="hint">Your browser checks whether you’re 18 or older. Orb receives only the 18+ declaration.</p>
-<label><input type="checkbox" id="guardian"><span>I am at least 18 and I am the parent or legal guardian of <strong class="name"></strong>.</span></label>
-<label><input type="checkbox" id="allow"><span>I give <strong class="name"></strong> permission to create an Orb Teen Account. I agree to the <a href="https://willallen468.github.io/orb-docs/terms/orb-content-v1.txt" target="_blank" rel="noopener noreferrer">Orb terms</a> and have read the <a href="https://willallen468.github.io/orb-docs/privacy.html" target="_blank" rel="noopener noreferrer">privacy notice</a>.</span></label>
+<label><input type="checkbox" id="guardian"><span>For this simulation, I am playing the adult guardian of <strong class="name"></strong>.</span></label>
+<label><input type="checkbox" id="allow"><span>In this test I give <strong class="name"></strong> permission to create an Orb Teen Account. This test uses the <a href="https://willallen468.github.io/orb-docs/terms/orb-content-v1.txt" target="_blank" rel="noopener noreferrer">Orb terms</a> and the <a href="https://willallen468.github.io/orb-docs/privacy.html" target="_blank" rel="noopener noreferrer">privacy notice</a>.</span></label>
 <p class="hint">You can withdraw permission using the separate link in the invitation email.</p>
 <button class="primary" id="approve">Approve request</button>
 <button id="decline">Decline request</button>
 </section>
+<section id="applicant" hidden><button class="primary" id="confirm">Confirm email</button></section>
 <section id="manage" hidden><button id="withdraw">Withdraw permission</button></section>
 <p role="alert" id="error"></p>
 </article>
@@ -41,12 +42,12 @@ h1{font-size:clamp(26px,5vw,32px);line-height:1.16;letter-spacing:-1px;margin:0 
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
-const link=/^#(review|withdraw)=([a-zA-Z0-9_-]{43})$/.exec(location.hash);
+const link=/^#(review|withdraw|applicant)=([a-zA-Z0-9_-]{43})$/.exec(location.hash);
 history.replaceState(null,'',location.pathname);
 let busy=false;
 function show(title,message){
   el('heading').textContent=title;el('message').textContent=message;
-  el('review').hidden=true;el('manage').hidden=true;el('error').textContent='';
+  el('applicant').hidden=true;el('review').hidden=true;el('manage').hidden=true;el('error').textContent='';
   el('birth').value='';el('guardian').checked=el('allow').checked=false;
 }
 function adult(value){
@@ -67,13 +68,15 @@ async function act(action){
   busy=true;el('error').textContent='';
   document.querySelectorAll('button').forEach(b=>b.disabled=true);
   try{
-    const r=await fetch('https://kkjgfzfximtpkabldxio.supabase.co/functions/v1/orb-guardian',{
+    const endpoint=action==='confirm'?'orb-mailbox-trial':'orb-guardian';
+    const r=await fetch('https://kkjgfzfximtpkabldxio.supabase.co/functions/v1/'+endpoint,{
       method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),
       redirect:'error',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});
     if(r.status===403){show('Link unavailable','This link may have expired or already been used. Open the latest invitation or contact Orb.');return;}
     if(!r.ok)throw Error();
     const result=await r.json();
-    if(action==='review'&&result.state==='pending'&&result.version==='guardian-v1'){
+    if(action==='confirm'&&result.state==='email_confirmed')show('Email confirmed','This confirms access to the test inbox. No account has been created.');
+    else if(action==='review'&&result.state==='pending'&&result.version==='guardian-v1'){
       show('Account request',result.name+' is asking for your permission to create an Orb Teen Account.');
       document.querySelectorAll('.name').forEach(n=>n.textContent=result.name);
       el('review').hidden=false;
@@ -85,7 +88,10 @@ async function act(action){
   finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);}
 }
 if(link&&window.top===window.self){
-  if(link[1]==='review'){
+  if(link[1]==='applicant'){
+    show('Confirm your email','Confirm access to this inbox for the fictional applicant River. No account will be created.');
+    el('applicant').hidden=false;el('confirm').onclick=()=>act('confirm');
+  }else if(link[1]==='review'){
     show('Guardian review','Checking your invitation…');
     el('approve').onclick=()=>act('approve');el('decline').onclick=()=>act('decline');act('review');
   }else{
